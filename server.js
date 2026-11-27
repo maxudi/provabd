@@ -47,7 +47,7 @@ if (!fs.existsSync(SUBMISSIONS_FILE)) {
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ROTA PÚBLICA: CORRIGIR QUESTÃO ALTERNATIVA NO SERVIDOR
+// ROTA PÚBLICA: CORRIGIR QUESTÃO ALTERNATIVA NO SERVIDOR (SEM EXPOR GABARITO NO FRONTEND)
 app.post('/api/corrigir-alternativa', (req, res) => {
     const { questionId, selectedIndex } = req.body || {};
     if (!questionId || typeof selectedIndex !== 'number' || !(questionId in MCQ_ANSWER_KEY)) {
@@ -71,6 +71,7 @@ function writeSubmissions(list) {
     fs.writeFileSync(SUBMISSIONS_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
+// ROTA PÚBLICA: RECEBER ENTREGA DE PROVA DO ALUNO
 app.post('/api/entregas', (req, res) => {
     try {
         const payload = req.body;
@@ -95,6 +96,7 @@ app.post('/api/entregas', (req, res) => {
     }
 });
 
+// ROTAS PROTEGIDAS DO PROFESSOR
 function requireTeacherAuth(req, res, next) {
     const pass = req.headers['x-admin-password'] || req.query.password;
     if (pass !== ADMIN_PASSWORD) {
@@ -114,6 +116,38 @@ app.post('/api/admin/login', (req, res) => {
 app.get('/api/entregas', requireTeacherAuth, (req, res) => {
     const submissions = readSubmissions();
     res.json({ ok: true, total: submissions.length, entregas: [...submissions].reverse() });
+});
+
+// ATUALIZAR NOTA PARCIAL / MANUAL DE UMA QUESTÃO PELO PROFESSOR
+app.patch('/api/entregas/:id/avaliar', requireTeacherAuth, (req, res) => {
+    const { id } = req.params;
+    const { questionId, novaPontuacao, observacao } = req.body || {};
+    const submissions = readSubmissions();
+    const idx = submissions.findIndex(s => s.id === id);
+
+    if (idx === -1) {
+        return res.status(404).json({ ok: false, error: 'Entrega não encontrada.' });
+    }
+
+    const sub = submissions[idx];
+    const q = (sub.questoes || []).find(item => item.id === questionId);
+    if (!q) {
+        return res.status(404).json({ ok: false, error: 'Questão não encontrada.' });
+    }
+
+    const pts = Math.max(0, Math.min(400, Number(novaPontuacao) || 0));
+    q.pontuacao = pts;
+    q.modalidade = `AVALIADO PELO PROFESSOR (${pts} pts)`;
+    if (typeof observacao === 'string') {
+        q.observacaoProfessor = observacao.trim();
+    }
+
+    const totalPts = (sub.questoes || []).reduce((acc, item) => acc + (Number(item.pontuacao) || 0), 0);
+    sub.resumo.pontosTotais = `${totalPts} / 4000`;
+    sub.resumo.notaProporcional10 = ((totalPts / 4000) * 10).toFixed(1).replace('.', ',');
+
+    writeSubmissions(submissions);
+    res.json({ ok: true, entrega: sub });
 });
 
 app.get('/api/entregas/csv', requireTeacherAuth, (req, res) => {

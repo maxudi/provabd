@@ -1,7 +1,3 @@
----
-
-### 5. Arquivo: `public/index.html` (dentro da pasta `public/`)
-```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -162,8 +158,8 @@
                     </div>
 
                     <div id="q-rule-banner" class="bg-blue-950/30 border border-blue-500/20 rounded-xl px-3 py-2.5 mb-3 text-xs text-blue-200 space-y-1">
-                        <div><strong>Execução Prática (SQL):</strong> vale <span id="banner-practice-pts" class="font-bold text-emerald-300">400 pts</span>.</div>
-                        <div><strong>Alternativa Conceitual (abaixo do console):</strong> vale <span id="banner-theory-pts" class="font-bold text-amber-300">200 pts</span> caso não conclua o código.</div>
+                        <div><strong>Execução Prática (SQL):</strong> vale <span id="banner-practice-pts" class="font-bold text-emerald-300">400 pts</span> (códigos parciais também são enviados ao professor para avaliação manual).</div>
+                        <div><strong>Alternativa Conceitual (abaixo do console — tentativa única):</strong> vale <span id="banner-theory-pts" class="font-bold text-amber-300">200 pts</span> caso não conclua o código.</div>
                     </div>
 
                     <div id="q-description" class="text-sm text-slate-300 space-y-2.5 leading-relaxed"></div>
@@ -225,6 +221,13 @@
                     <div id="line-numbers" class="line-numbers bg-slate-950/60 text-slate-600 font-mono text-xs sm:text-sm py-3 px-3 text-right border-r border-slate-800/80 select-none">1</div>
                     <textarea id="sql-editor" spellcheck="false" placeholder="-- Complete o código SQL guiado e pressione Ctrl+Enter para executar..." class="editor-textarea w-full bg-transparent text-slate-100 font-mono text-xs sm:text-sm p-3 focus:outline-none resize-y min-h-[250px]"></textarea>
                 </div>
+
+                <div class="bg-slate-950/90 border-t border-slate-800/80 px-4 py-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                    <span class="flex items-center gap-1.5 text-emerald-400/90">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Rascunho salvo automaticamente — mesmo que não execute ou fique incompleto, seu código será enviado ao professor para revisão.
+                    </span>
+                </div>
             </div>
 
             <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col min-h-[240px] shadow-sm">
@@ -254,12 +257,13 @@
                 </div>
             </div>
 
+            <!-- Card Alternativo: Questão Objetiva com TRAVA DE TENTATIVA ÚNICA -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                        <span id="mcq-header-title">Alternativa Conceitual (Vale 200 pts)</span>
+                        <span id="mcq-header-title">Alternativa Conceitual (Vale 200 pts — Tentativa Única)</span>
                     </span>
-                    <span id="mcq-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Opção caso não conclua o código acima</span>
+                    <span id="mcq-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Tentativa única (não permite alterar após confirmar)</span>
                 </div>
                 <div id="mcq-waived-banner" class="hidden mb-3 bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5 text-xs text-emerald-300">
                     ✓ <strong>Prática SQL validada!</strong> Você já atingiu a pontuação máxima possível da parte prática nesta questão.
@@ -268,7 +272,7 @@
                 <div id="mcq-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
                 <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
                     <div id="mcq-feedback" class="text-xs flex-1"></div>
-                    <button id="btn-confirm-mcq" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">Confirmar Alternativa (200 pts)</button>
+                    <button id="btn-confirm-mcq" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-xs font-semibold transition cursor-pointer shrink-0">Confirmar Alternativa (200 pts)</button>
                 </div>
             </div>
         </section>
@@ -301,7 +305,7 @@
                 <button id="btn-close-modal" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
             </div>
             <div id="server-sync-status" class="rounded-xl p-3 text-xs border bg-blue-950/40 border-blue-500/30 text-blue-200 flex items-center gap-2">
-                <span>Enviando prova para o servidor do professor...</span>
+                <span>Enviando prova (incluindo todos os códigos SQL digitados) para o servidor do professor...</span>
             </div>
             <div id="report-summary-header" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5"></div>
             <div>
@@ -325,7 +329,7 @@
                         Painel de Provas Entregues — TechAcademy
                         <span id="submissions-count-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0 entregas</span>
                     </h3>
-                    <p class="text-xs text-slate-400">Consulte as notas, modalidades e códigos SQL submetidos por cada aluno.</p>
+                    <p class="text-xs text-slate-400">Inspecione todos os códigos SQL (mesmo parciais ou não validados) e atribua notas parciais se desejar.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="btn-refresh-submissions" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 cursor-pointer">Atualizar Lista</button>
@@ -334,24 +338,23 @@
                 </div>
             </div>
             <div class="flex-1 overflow-auto mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-6 overflow-auto border border-slate-800 rounded-xl bg-slate-950/60">
+                <div class="lg:col-span-5 overflow-auto border border-slate-800 rounded-xl bg-slate-950/60">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
                                 <th class="py-2.5 px-3">Aluno / RA</th>
                                 <th class="py-2.5 px-3">Pontuação</th>
-                                <th class="py-2.5 px-3">Resumo</th>
                                 <th class="py-2.5 px-3 text-right">Ações</th>
                             </tr>
                         </thead>
                         <tbody id="submissions-table-body" class="divide-y divide-slate-800/70">
-                            <tr><td colspan="4" class="p-4 text-center text-slate-500">Nenhuma prova carregada.</td></tr>
+                            <tr><td colspan="3" class="p-4 text-center text-slate-500">Nenhuma prova carregada.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <div id="submission-detail-pane" class="lg:col-span-6 border border-slate-800 rounded-xl bg-slate-950/60 p-4 overflow-auto text-xs space-y-3">
+                <div id="submission-detail-pane" class="lg:col-span-7 border border-slate-800 rounded-xl bg-slate-950/60 p-4 overflow-auto text-xs space-y-3">
                     <div class="text-slate-500 italic text-center py-12">
-                        Clique em <strong>Ver Prova</strong> ao lado de um aluno para inspecionar os códigos SQL e alternativas escolhidas.
+                        Clique em <strong>Ver Prova</strong> ao lado de um aluno para ler os códigos SQL enviados e ajustar pontos parciais.
                     </div>
                 </div>
             </div>
@@ -884,6 +887,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
         let teacherPasswordCache = '';
         let serverSolutionsCache = null;
         let loadedSubmissions = [];
+        let inspectedSubmissionIndex = -1;
         let securityTestLog = { viewedAsConsulta: false, insertDeniedAsConsulta: false };
 
         const pgStatusBadge = document.getElementById('pg-status-badge');
@@ -904,7 +908,8 @@ GRANT USAGE ON SCHEMA public TO ${user};
             practiceSolved: false,
             practiceFeedback: null,
             selectedOption: null,
-            mcqConfirmed: false,
+            mcqConfirmPending: false,
+            mcqLocked: false,
             mcqCorrect: false,
             hintUsed: false,
             hintConfirmPending: false
@@ -1076,12 +1081,15 @@ GRANT USAGE ON SCHEMA public TO ${user};
             QUESTIONS.forEach((q, idx) => {
                 const state = studentState[idx];
                 const isActive = idx === currentQuestionIndex;
+                const hasCustomCode = state.code.trim() !== q.starterCode.trim() && state.code.trim().length > 0;
                 let btnClasses = 'py-2 px-1 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1 ';
                 if (isActive) btnClasses += 'bg-blue-600 border-blue-400 text-white shadow-md shadow-blue-950';
                 else if (state.practiceSolved) btnClasses += 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25';
                 else if (state.mcqCorrect) btnClasses += 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25';
+                else if (hasCustomCode) btnClasses += 'bg-indigo-500/15 border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/25';
+                else if (state.mcqLocked && !state.mcqCorrect) btnClasses += 'bg-rose-500/10 border-rose-500/30 text-rose-300 hover:bg-rose-500/20';
                 else btnClasses += 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200';
-                const suffix = state.practiceSolved ? ' ★' : state.mcqCorrect ? ' ✓' : '';
+                const suffix = state.practiceSolved ? ' ★' : state.mcqCorrect ? ' ✓' : hasCustomCode ? ' ✎' : state.mcqLocked ? ' ✕' : '';
                 const btn = document.createElement('button');
                 btn.className = btnClasses;
                 btn.textContent = `${q.id}${suffix}`;
@@ -1093,6 +1101,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
         function selectQuestion(index) {
             studentState[currentQuestionIndex].code = sqlEditor.value;
             if (!studentState[index].hintUsed) studentState[index].hintConfirmPending = false;
+            if (!studentState[index].mcqLocked) studentState[index].mcqConfirmPending = false;
 
             currentQuestionIndex = index;
             const q = QUESTIONS[index];
@@ -1171,9 +1180,9 @@ GRANT USAGE ON SCHEMA public TO ${user};
             const q = QUESTIONS[index];
             const state = studentState[index];
             const vals = getQuestionValues(index);
+            const btnConfirm = document.getElementById('btn-confirm-mcq');
 
-            document.getElementById('mcq-header-title').textContent = `Alternativa Conceitual (Vale ${vals.theory} pts${state.hintUsed ? ' - dica ativa' : ''})`;
-            document.getElementById('btn-confirm-mcq').textContent = `Confirmar Alternativa (${vals.theory} pts)`;
+            document.getElementById('mcq-header-title').textContent = `Alternativa Conceitual (Vale ${vals.theory} pts${state.hintUsed ? ' - dica ativa' : ''} — Tentativa Única)`;
             document.getElementById('mcq-question-text').textContent = q.mcq.question;
 
             const waivedBanner = document.getElementById('mcq-waived-banner');
@@ -1185,40 +1194,79 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 waivedBanner.classList.remove('hidden');
                 mcqBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
                 mcqBadge.textContent = `Prática Validada (${vals.practice} pts)`;
-            } else if (state.mcqCorrect) {
+            } else if (state.mcqLocked && state.mcqCorrect) {
                 waivedBanner.classList.add('hidden');
                 mcqBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
-                mcqBadge.textContent = `${vals.theory} pts garantidos (Conceitual)`;
+                mcqBadge.textContent = `🔒 Bloqueada — ${vals.theory} pts garantidos`;
+            } else if (state.mcqLocked && !state.mcqCorrect) {
+                waivedBanner.classList.add('hidden');
+                mcqBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+                mcqBadge.textContent = '🔒 Tentativa única encerrada';
             } else {
                 waivedBanner.classList.add('hidden');
                 mcqBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
-                mcqBadge.textContent = 'Opção caso não conclua o código acima';
+                mcqBadge.textContent = 'Tentativa única (não permite alterar após confirmar)';
+            }
+
+            if (state.mcqLocked) {
+                btnConfirm.disabled = true;
+                btnConfirm.textContent = 'Resposta Bloqueada (Tentativa Única)';
+            } else if (state.mcqConfirmPending) {
+                btnConfirm.disabled = false;
+                btnConfirm.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer shrink-0 animate-pulse';
+                btnConfirm.textContent = 'Tem certeza? Clique para travar resposta';
+            } else {
+                btnConfirm.disabled = false;
+                btnConfirm.className = 'px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition cursor-pointer shrink-0';
+                btnConfirm.textContent = `Confirmar Alternativa (${vals.theory} pts)`;
             }
 
             const letters = ['A', 'B', 'C', 'D'];
             optionsContainer.innerHTML = '';
             q.mcq.options.forEach((optText, optIdx) => {
                 const isSelected = state.selectedOption === optIdx;
-                let wrapperClass = 'flex items-start gap-2.5 p-3 rounded-xl border text-xs transition cursor-pointer ';
-                if (state.mcqConfirmed && isSelected) {
-                    wrapperClass += state.mcqCorrect ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200' : 'bg-rose-950/40 border-rose-500/50 text-rose-200';
-                } else if (isSelected) wrapperClass += 'bg-amber-500/10 border-amber-500/40 text-white';
-                else wrapperClass += 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700';
+                let wrapperClass = 'flex items-start gap-2.5 p-3 rounded-xl border text-xs transition ';
+
+                if (state.mcqLocked) {
+                    wrapperClass += 'cursor-not-allowed ';
+                    if (isSelected) {
+                        wrapperClass += state.mcqCorrect
+                            ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                            : 'bg-rose-950/40 border-rose-500/50 text-rose-200';
+                    } else {
+                        wrapperClass += 'bg-slate-950/40 border-slate-800/60 text-slate-500 opacity-60';
+                    }
+                } else {
+                    wrapperClass += 'cursor-pointer ';
+                    if (isSelected) wrapperClass += 'bg-amber-500/10 border-amber-500/40 text-white';
+                    else wrapperClass += 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700';
+                }
 
                 const label = document.createElement('label');
                 label.className = wrapperClass;
-                label.innerHTML = `<input type="radio" name="mcq-option" value="${optIdx}" ${isSelected ? 'checked' : ''} class="mt-0.5 accent-amber-500"><span><strong class="text-slate-400 mr-1">${letters[optIdx]})</strong> ${escapeHtml(optText)}</span>`;
-                label.addEventListener('click', () => { state.selectedOption = optIdx; state.mcqConfirmed = false; renderMCQSection(index); });
+                label.innerHTML = `<input type="radio" name="mcq-option" value="${optIdx}" ${isSelected ? 'checked' : ''} ${state.mcqLocked ? 'disabled' : ''} class="mt-0.5 accent-amber-500"><span><strong class="text-slate-400 mr-1">${letters[optIdx]})</strong> ${escapeHtml(optText)}</span>`;
+
+                if (!state.mcqLocked) {
+                    label.addEventListener('click', () => {
+                        state.selectedOption = optIdx;
+                        state.mcqConfirmPending = false;
+                        renderMCQSection(index);
+                    });
+                }
                 optionsContainer.appendChild(label);
             });
 
-            if (state.mcqConfirmed) {
+            if (state.mcqLocked) {
                 if (state.mcqCorrect) {
                     mcqFeedback.innerHTML = state.practiceSolved
-                        ? `<span class="text-emerald-400">✓ Resposta correta! (Sua nota permanece ${vals.practice} pts pela prática SQL).</span>`
-                        : `<span class="text-amber-300">✓ Resposta correta! Você garantiu <strong>${vals.theory} pts</strong> no modo conceitual.</span>`;
-                } else mcqFeedback.innerHTML = `<span class="text-rose-400">✕ Alternativa incorreta.</span>`;
-            } else mcqFeedback.innerHTML = '';
+                        ? `<span class="text-emerald-400">✓ Alternativa correta registrada! (Sua nota permanece ${vals.practice} pts pela prática SQL).</span>`
+                        : `<span class="text-amber-300">✓ Alternativa correta registrada! Você garantiu <strong>${vals.theory} pts</strong> nesta questão.</span>`;
+                } else {
+                    mcqFeedback.innerHTML = `<span class="text-rose-400">✕ Alternativa incorreta. A tentativa única foi encerrada — você ainda pode escrever o código SQL acima (mesmo parcial) para avaliação do professor!</span>`;
+                }
+            } else {
+                mcqFeedback.innerHTML = '';
+            }
         }
 
         function showValidationFeedback(ok, msg, ptsAwarded = 400) {
@@ -1227,8 +1275,8 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 validationFeedback.className = 'mt-3 rounded-xl p-3 text-xs sm:text-sm border bg-emerald-950/40 border-emerald-500/40 text-emerald-300';
                 validationFeedback.innerHTML = `<strong>✓ Prática Validada (${ptsAwarded} pts):</strong> ${escapeHtml(msg)}`;
             } else {
-                validationFeedback.className = 'mt-3 rounded-xl p-3 text-xs sm:text-sm border bg-rose-950/40 border-rose-500/40 text-rose-300';
-                validationFeedback.innerHTML = `<strong>✕ Atenção:</strong> ${escapeHtml(msg)}`;
+                validationFeedback.className = 'mt-3 rounded-xl p-3 text-xs sm:text-sm border bg-amber-950/30 border-amber-500/40 text-amber-200';
+                validationFeedback.innerHTML = `<strong>⚠ Ainda não validado automaticamente:</strong> ${escapeHtml(msg)}<span class="block mt-1 text-[11px] text-slate-300">Não se preocupe: o código que você escreveu no editor já está salvo e será enviado ao professor para avaliação parcial!</span>`;
             }
         }
 
@@ -1275,7 +1323,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
         roleSelector.addEventListener('change', (e) => { currentRole = e.target.value; updateRoleUI(); showToast(`Sessão alternada para: ${currentRole}@localhost`); });
         document.getElementById('btn-run-sql').addEventListener('click', () => { studentState[currentQuestionIndex].code = sqlEditor.value; executeSQL(sqlEditor.value); });
         sqlEditor.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); studentState[currentQuestionIndex].code = sqlEditor.value; executeSQL(sqlEditor.value); } });
-        sqlEditor.addEventListener('input', () => { studentState[currentQuestionIndex].code = sqlEditor.value; updateLineNumbers(); });
+        sqlEditor.addEventListener('input', () => { studentState[currentQuestionIndex].code = sqlEditor.value; updateLineNumbers(); renderQuestionNav(); });
         function updateLineNumbers() { lineNumbers.innerHTML = Array.from({ length: sqlEditor.value.split('\n').length }, (_, i) => i + 1).join('<br>'); }
 
         document.getElementById('btn-validate-q').addEventListener('click', async () => {
@@ -1289,14 +1337,26 @@ GRANT USAGE ON SCHEMA public TO ${user};
             selectQuestion(currentQuestionIndex);
         });
 
+        // CONFIRMAÇÃO EM DOIS CLIQUES + TRAVA DEFINITIVA DA ALTERNATIVA
         document.getElementById('btn-confirm-mcq').addEventListener('click', async () => {
             const state = studentState[currentQuestionIndex];
             const q = QUESTIONS[currentQuestionIndex];
-            if (state.selectedOption === null) { showToast('Selecione uma alternativa antes de confirmar.'); return; }
+
+            if (state.mcqLocked) return;
+            if (state.selectedOption === null) {
+                showToast('Selecione uma alternativa (A, B, C ou D) antes de confirmar.');
+                return;
+            }
+
+            if (!state.mcqConfirmPending) {
+                state.mcqConfirmPending = true;
+                renderMCQSection(currentQuestionIndex);
+                return;
+            }
 
             const btnConfirm = document.getElementById('btn-confirm-mcq');
             btnConfirm.disabled = true;
-            btnConfirm.textContent = 'Verificando...';
+            btnConfirm.textContent = 'Registrando...';
 
             try {
                 const resp = await fetch('/api/corrigir-alternativa', {
@@ -1307,15 +1367,15 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 const data = await resp.json();
                 if (!resp.ok || !data.ok) throw new Error(data.error || 'Erro ao verificar alternativa.');
 
-                state.mcqConfirmed = true;
+                state.mcqConfirmPending = false;
+                state.mcqLocked = true;
                 state.mcqCorrect = Boolean(data.correct);
                 updateScoreUI();
                 selectQuestion(currentQuestionIndex);
             } catch (err) {
+                state.mcqConfirmPending = false;
                 showToast('Falha ao validar alternativa: ' + err.message);
                 selectQuestion(currentQuestionIndex);
-            } finally {
-                btnConfirm.disabled = false;
             }
         });
 
@@ -1332,8 +1392,8 @@ GRANT USAGE ON SCHEMA public TO ${user};
 
         document.getElementById('btn-prev-q').addEventListener('click', () => { if (currentQuestionIndex > 0) selectQuestion(currentQuestionIndex - 1); });
         document.getElementById('btn-next-q').addEventListener('click', () => { if (currentQuestionIndex < QUESTIONS.length - 1) selectQuestion(currentQuestionIndex + 1); });
-        document.getElementById('btn-restore-starter').addEventListener('click', () => { sqlEditor.value = QUESTIONS[currentQuestionIndex].starterCode; studentState[currentQuestionIndex].code = sqlEditor.value; updateLineNumbers(); });
-        document.getElementById('btn-clear-editor').addEventListener('click', () => { sqlEditor.value = ''; studentState[currentQuestionIndex].code = ''; updateLineNumbers(); });
+        document.getElementById('btn-restore-starter').addEventListener('click', () => { sqlEditor.value = QUESTIONS[currentQuestionIndex].starterCode; studentState[currentQuestionIndex].code = sqlEditor.value; updateLineNumbers(); renderQuestionNav(); });
+        document.getElementById('btn-clear-editor').addEventListener('click', () => { sqlEditor.value = ''; studentState[currentQuestionIndex].code = ''; updateLineNumbers(); renderQuestionNav(); });
         document.getElementById('btn-reset-db').addEventListener('click', async () => { await initDatabase(); showToast('Banco reiniciado!'); });
         document.getElementById('btn-prepare-current-stage').addEventListener('click', async () => { await bootstrapUpToStage(QUESTIONS[currentQuestionIndex].stageNum); });
         document.getElementById('btn-refresh-schema').addEventListener('click', refreshSchemaCatalog);
@@ -1402,7 +1462,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
 
         async function loadSubmissionsList() {
             const tbody = document.getElementById('submissions-table-body');
-            tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400">Carregando provas...</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="3" class="p-4 text-center text-slate-400">Carregando provas...</td></tr>';
             try {
                 const resp = await fetch('/api/entregas', { headers: { 'x-admin-password': teacherPasswordCache } });
                 if (!resp.ok) throw new Error('Falha de autenticação.');
@@ -1410,11 +1470,11 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 loadedSubmissions = data.entregas || [];
                 document.getElementById('submissions-count-badge').textContent = `${loadedSubmissions.length} entrega(s)`;
                 if (loadedSubmissions.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-slate-500">Nenhuma prova entregue ainda.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="3" class="p-6 text-center text-slate-500">Nenhuma prova entregue ainda.</td></tr>';
                     return;
                 }
                 tbody.innerHTML = loadedSubmissions.map((item, idx) => `
-                    <tr class="hover:bg-slate-800/40 transition">
+                    <tr class="hover:bg-slate-800/40 transition ${inspectedSubmissionIndex === idx ? 'bg-slate-800/60' : ''}">
                         <td class="py-2.5 px-3">
                             <div class="font-semibold text-white">${escapeHtml(item.aluno?.nome || 'Sem nome')}</div>
                             <div class="text-[11px] text-slate-400 font-mono">RA: ${escapeHtml(item.aluno?.matricula || '-')} • ${escapeHtml(item.dataHora || '')}</div>
@@ -1423,32 +1483,40 @@ GRANT USAGE ON SCHEMA public TO ${user};
                             <span class="text-emerald-400 font-bold">${escapeHtml(item.resumo?.pontosTotais || '0 / 4000')}</span>
                             <div class="text-[11px] text-slate-400">Nota: ${escapeHtml(item.resumo?.notaProporcional10 || '0,0')}</div>
                         </td>
-                        <td class="py-2.5 px-3 text-[11px] text-slate-300">
-                            Prática: <strong>${item.resumo?.questoesViaPratica ?? 0}</strong> | Conc.: <strong>${item.resumo?.questoesViaConceitual ?? 0}</strong><br>
-                            Dicas: <strong>${item.resumo?.dicasAtivadas ?? 0}</strong>
-                        </td>
                         <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
                             <button onclick="window.__inspectSubmission(${idx})" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 cursor-pointer">Ver Prova</button>
                             <button onclick="window.__deleteSubmission('${item.id}')" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 border border-rose-500/30 cursor-pointer">✕</button>
                         </td>
                     </tr>`).join('');
             } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-400">${escapeHtml(err.message)}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-rose-400">${escapeHtml(err.message)}</td></tr>`;
             }
         }
 
         window.__inspectSubmission = (idx) => {
+            inspectedSubmissionIndex = idx;
             const sub = loadedSubmissions[idx];
             if (!sub) return;
             const pane = document.getElementById('submission-detail-pane');
             const qHtml = (sub.questoes || []).map(q => `
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <strong class="text-white">${escapeHtml(q.titulo)}</strong>
                         <span class="font-mono text-emerald-400 font-bold">${q.pontuacao} pts</span>
                     </div>
-                    <div class="text-[11px] text-slate-400">Modalidade: <span class="text-slate-200">${escapeHtml(q.modalidade)}</span> | Alternativa: <span class="text-amber-300">${escapeHtml(q.alternativaEscolhida)}</span> | Dica: <span class="text-slate-200">${escapeHtml(q.dicaUtilizada)}</span></div>
+                    <div class="text-[11px] text-slate-400">
+                        Status: <span class="text-slate-200">${escapeHtml(q.modalidade)}</span> |
+                        Alt.: <span class="text-amber-300">${escapeHtml(q.alternativaEscolhida)}</span> |
+                        Dica: <span class="text-slate-200">${escapeHtml(q.dicaUtilizada)}</span>
+                    </div>
                     <pre class="bg-slate-950 border border-slate-800/80 rounded-lg p-2.5 font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(q.sqlSubmetido || '-- Sem código')}</pre>
+                    <div class="pt-1.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-indigo-300 font-medium">Correção Manual / Nota Parcial (0 a 400 pts):</span>
+                        <div class="flex items-center gap-1.5">
+                            <input type="number" id="grade-input-${q.id}" min="0" max="400" step="25" value="${q.pontuacao}" class="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white font-mono focus:outline-none focus:border-indigo-500">
+                            <button onclick="window.__saveManualGrade('${sub.id}', '${q.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold cursor-pointer">Salvar Nota</button>
+                        </div>
+                    </div>
                 </div>`).join('');
             pane.innerHTML = `
                 <div class="border-b border-slate-800 pb-2 flex items-center justify-between">
@@ -1459,6 +1527,26 @@ GRANT USAGE ON SCHEMA public TO ${user};
                     <span class="text-sm font-bold font-mono text-emerald-400">${escapeHtml(sub.resumo?.pontosTotais || '')}</span>
                 </div>
                 <div class="space-y-2.5">${qHtml}</div>`;
+        };
+
+        window.__saveManualGrade = async (submissionId, questionId) => {
+            const input = document.getElementById(`grade-input-${questionId}`);
+            if (!input) return;
+            const novaPontuacao = Number(input.value);
+            try {
+                const resp = await fetch(`/api/entregas/${encodeURIComponent(submissionId)}/avaliar`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json', 'x-admin-password': teacherPasswordCache },
+                    body: JSON.stringify({ questionId, novaPontuacao })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) throw new Error(data.error || 'Erro ao salvar nota.');
+                showToast(`Pontuação da ${questionId} atualizada para ${data.entrega.questoes.find(x => x.id === questionId).pontuacao} pts!`);
+                await loadSubmissionsList();
+                if (inspectedSubmissionIndex >= 0) window.__inspectSubmission(inspectedSubmissionIndex);
+            } catch (err) {
+                showToast('Erro: ' + err.message);
+            }
         };
 
         window.__deleteSubmission = async (id) => {
@@ -1504,9 +1592,13 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 const pts = getQuestionScore(idx);
                 totalPts += pts;
                 if (st.hintUsed) hintsCount++;
-                let modalidade = 'NÃO PONTUADA';
+                const hasCustomCode = st.code.trim() !== q.starterCode.trim() && st.code.trim().length > 0;
+
+                let modalidade = 'NÃO PONTUADA (SEM CÓDIGO ALTERADO)';
                 if (st.practiceSolved) { modalidade = st.hintUsed ? 'PRÁTICA SQL COM DICA (200 pts)' : 'PRÁTICA SQL INTEGRAL (400 pts)'; practiceCount++; }
                 else if (st.mcqCorrect) { modalidade = st.hintUsed ? 'CONCEITUAL COM DICA (100 pts)' : 'MODO CONCEITUAL (200 pts)'; theoryCount++; }
+                else if (hasCustomCode) { modalidade = 'RASCUNHO SQL ENVIADO (AGUARDANDO REVISÃO PARCIAL)'; }
+
                 const letters = ['A', 'B', 'C', 'D'];
                 return {
                     id: q.id, titulo: q.title, modalidade, dicaUtilizada: st.hintUsed ? 'Sim (-50%)' : 'Não',
@@ -1528,11 +1620,11 @@ GRANT USAGE ON SCHEMA public TO ${user};
             document.getElementById('report-summary-header').innerHTML = `
                 <div class="flex flex-wrap justify-between gap-2"><span><strong>Aluno:</strong> ${escapeHtml(name)}</span><span><strong>Matrícula/RA:</strong> ${escapeHtml(ra)}</span></div>
                 <div class="flex flex-wrap justify-between gap-2 pt-1 border-t border-slate-800/80">
-                    <span><strong>Pontuação Final:</strong> <span class="text-emerald-400 font-bold text-base font-mono">${totalPts} / 4000 pts</span> (Ref.: ${finalGrade})</span>
+                    <span><strong>Pontuação Automática Inicial:</strong> <span class="text-emerald-400 font-bold text-base font-mono">${totalPts} / 4000 pts</span> (Ref.: ${finalGrade})</span>
                     <span>Prática: <strong>${practiceCount}</strong> | Conceitual: <strong>${theoryCount}</strong> | Dicas: <strong>${hintsCount}</strong></span>
                 </div>`;
 
-            let txt = `COMPROVANTE DE AVALIAÇÃO — MYSQL (TECHACADEMY)\nAluno: ${name} | RA: ${ra} | Data: ${timestamp}\nPontuação: ${totalPts} / 4000 pts (Ref.: ${finalGrade}) | Hash: ${authHash}\n\n`;
+            let txt = `COMPROVANTE DE AVALIAÇÃO — MYSQL (TECHACADEMY)\nAluno: ${name} | RA: ${ra} | Data: ${timestamp}\nPontuação Automática Inicial: ${totalPts} / 4000 pts (Ref.: ${finalGrade}) | Hash: ${authHash}\n\n`;
             detailedQuestions.forEach(q => { txt += `${q.titulo} => ${q.pontuacao} pts [${q.modalidade}] | Alt: ${q.alternativaEscolhida}\n${q.sqlSubmetido}\n\n`; });
 
             document.getElementById('report-text-output').value = txt;
@@ -1544,7 +1636,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 const result = await resp.json();
                 if (resp.ok && result.ok) {
                     syncBanner.className = 'rounded-xl p-3 text-xs border bg-emerald-950/40 border-emerald-500/40 text-emerald-300';
-                    syncBanner.innerHTML = `<strong>✓ Prova registrada com sucesso no servidor!</strong> (Protocolo: <code class="font-mono">${escapeHtml(result.id)}</code>)`;
+                    syncBanner.innerHTML = `<strong>✓ Prova e todos os códigos SQL enviados com sucesso ao professor!</strong> (Protocolo: <code class="font-mono">${escapeHtml(result.id)}</code>)`;
                 } else throw new Error(result.error || 'Falha no servidor');
             } catch (err) {
                 syncBanner.className = 'rounded-xl p-3 text-xs border bg-amber-950/40 border-amber-500/40 text-amber-200';
