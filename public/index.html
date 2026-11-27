@@ -1,3 +1,7 @@
+---
+
+### 5. Arquivo: `public/index.html` (dentro da pasta `public/`)
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -439,8 +443,7 @@ CREATE TABLE matriculas (
                         'Impede que um curso seja excluído do banco enquanto houver matrículas associadas a ele.',
                         'Define o campo id_curso como NULL nas matrículas caso o curso seja excluído.',
                         'Permite cadastrar matrículas mesmo que o id_curso informado não exista na tabela cursos.'
-                    ],
-                    correctIndex: 1
+                    ]
                 },
                 validate: async (db) => {
                     const tablesRes = await db.query(`SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('cursos', 'alunos', 'matriculas');`);
@@ -500,11 +503,10 @@ INSERT INTO matriculas (id_aluno, id_curso) VALUES
                     question: 'Ao executar INSERT INTO matriculas (id_aluno, id_curso) VALUES (1, 2) sem informar data_matricula e status, o que o MySQL faz?',
                     options: [
                         'Rejeita o comando por falta das colunas obrigatórias da tabela.',
-                        'Preenche data_matricula com a data atual (CURRENT_DATE) e status com o valor padrão \'Ativo\'.',
                         'Grava NULL nas colunas omitidas, mesmo que status tenha restrição NOT NULL.',
+                        'Preenche data_matricula com a data atual (CURRENT_DATE) e status com o valor padrão \'Ativo\'.',
                         'Duplica a última matrícula existente na tabela.'
-                    ],
-                    correctIndex: 1
+                    ]
                 },
                 validate: async (db) => {
                     const c = (await db.query('SELECT COUNT(*)::int AS total FROM public.cursos')).rows[0].total;
@@ -529,10 +531,9 @@ WHERE /* COMPLETE AQUI: carga_horaria > 50 */;`,
                     options: [
                         'O MySQL bloquearia automaticamente mesmo sem Safe Updates.',
                         'Apenas o primeiro curso cadastrado sofreria o reajuste de 10%.',
-                        'Todos os cursos da tabela teriam seus preços reajustados em 10%, inclusive os de 40 horas.',
-                        'Nenhuma linha seria alterada.'
-                    ],
-                    correctIndex: 2
+                        'Nenhuma linha seria alterada.',
+                        'Todos os cursos da tabela teriam seus preços reajustados em 10%, inclusive os de 40 horas.'
+                    ]
                 },
                 validate: async (db) => {
                     const res = await db.query('SELECT nome, carga_horaria, preco::numeric AS preco FROM public.cursos');
@@ -565,12 +566,11 @@ ORDER BY a.nome, c.nome;`,
                 mcq: {
                     question: 'Por que precisamos unir três tabelas (matriculas, alunos e cursos) para gerar o relatório com nomes?',
                     options: [
-                        'Porque a tabela matriculas armazena apenas as chaves estrangeiras (id_aluno e id_curso), enquanto os nomes estão nas tabelas alunos e cursos.',
                         'Porque o MySQL não permite fazer SELECT em apenas uma tabela quando há chave primária.',
+                        'Porque a tabela matriculas armazena apenas as chaves estrangeiras (id_aluno e id_curso), enquanto os nomes estão nas tabelas alunos e cursos.',
                         'Porque o JOIN serve exclusivamente para ordenar os resultados em ordem alfabética.',
                         'Porque a tabela cursos não possui relação com a tabela matriculas.'
-                    ],
-                    correctIndex: 0
+                    ]
                 },
                 validate: async () => {
                     if (!lastSelectResult || !lastSelectResult.rows) return { ok: false, msg: 'Execute a consulta SELECT antes de validar.' };
@@ -600,12 +600,11 @@ ORDER BY c.nome;`,
                 mcq: {
                     question: 'Qual é a diferença fundamental entre as cláusulas WHERE e HAVING em consultas SQL no MySQL?',
                     options: [
-                        'WHERE filtra linhas individuais antes do agrupamento, enquanto HAVING filtra os grupos após o GROUP BY.',
                         'HAVING é usado apenas em comandos UPDATE e DELETE, enquanto WHERE é exclusivo do SELECT.',
                         'WHERE aceita funções como SUM() e COUNT(), enquanto HAVING aceita apenas comparações de texto.',
+                        'WHERE filtra linhas individuais antes do agrupamento, enquanto HAVING filtra os grupos após o GROUP BY.',
                         'Não há diferença; ambas podem ser usadas de forma idêntica em qualquer posição da query.'
-                    ],
-                    correctIndex: 0
+                    ]
                 },
                 validate: async () => {
                     if (!lastSelectResult || !lastSelectResult.rows) return { ok: false, msg: 'Execute a consulta SELECT antes de validar.' };
@@ -640,8 +639,7 @@ ORDER BY a.nome, a.email;`,
                         'Para evitar que o mesmo aluno apareça repetido caso esteja matriculado em dois ou mais cursos acima da média.',
                         'Para calcular a média aritmética dos preços dos cursos.',
                         'Para excluir alunos que possuem e-mail cadastrado.'
-                    ],
-                    correctIndex: 1
+                    ]
                 },
                 validate: async (db) => {
                     if (!lastSelectResult || !lastSelectResult.rows) return { ok: false, msg: 'Execute a consulta SELECT antes de validar.' };
@@ -671,12 +669,11 @@ JOIN cursos AS c ON c.id_curso = m.id_curso;`,
                 mcq: {
                     question: 'Qual é uma das principais vantagens de criar uma VIEW como vw_resumo_matriculas no MySQL?',
                     options: [
-                        'Simplificar consultas complexas com múltiplos JOINs e permitir conceder acesso de leitura apenas à visão sem expor as tabelas-base.',
                         'Fazer backup físico automático do banco de dados em arquivos externos.',
                         'Substituir completamente a necessidade de chaves primárias nas tabelas.',
-                        'Aumentar automaticamente o preço dos cursos toda vez que a visão for consultada.'
-                    ],
-                    correctIndex: 0
+                        'Aumentar automaticamente o preço dos cursos toda vez que a visão for consultada.',
+                        'Simplificar consultas complexas com múltiplos JOINs e permitir conceder acesso de leitura apenas à visão sem expor as tabelas-base.'
+                    ]
                 },
                 validate: async (db) => {
                     const vRes = await db.query(`SELECT table_name FROM information_schema.views WHERE table_schema = 'public' AND table_name = 'vw_resumo_matriculas';`);
@@ -739,12 +736,11 @@ UPDATE cursos SET preco = 900.00 WHERE id_curso = 3;`,
                 mcq: {
                     question: 'Dentro de um Trigger AFTER UPDATE no MySQL, o que representam os prefixos OLD e NEW?',
                     options: [
-                        'OLD contém os valores da linha antes da atualização e NEW contém os novos valores após a atualização.',
                         'OLD representa o usuário antigo do banco e NEW representa o administrador.',
                         'OLD apaga a tabela anterior e NEW cria uma cópia vazia.',
+                        'OLD contém os valores da linha antes da atualização e NEW contém os novos valores após a atualização.',
                         'Ambos contêm exatamente os mesmos valores após o UPDATE.'
-                    ],
-                    correctIndex: 0
+                    ]
                 },
                 validate: async (db) => {
                     const trgRes = await db.query(`SELECT tgname FROM pg_trigger WHERE tgname = 'trg_log_preco_curso' AND NOT tgisinternal;`);
@@ -775,12 +771,11 @@ FLUSH PRIVILEGES;`,
                 mcq: {
                     question: 'Qual comando SQL no MySQL é utilizado para conceder permissão específica de leitura e atualização apenas na tabela cursos?',
                     options: [
-                        'GRANT SELECT, UPDATE ON tech_academy.cursos TO \'usuario_financeiro\'@\'localhost\';',
                         'ALLOW READ, WRITE ON cursos FOR usuario_financeiro;',
+                        'GRANT SELECT, UPDATE ON tech_academy.cursos TO \'usuario_financeiro\'@\'localhost\';',
                         'REVOKE ALL ON tech_academy.cursos FROM \'usuario_financeiro\'@\'localhost\';',
                         'SET PERMISSION SELECT, UPDATE ON cursos;'
-                    ],
-                    correctIndex: 0
+                    ]
                 },
                 validate: async (db) => {
                     try {
@@ -818,12 +813,11 @@ SELECT * FROM vw_resumo_matriculas;
                 mcq: {
                     question: 'Quando conectado como usuario_consulta@localhost no MySQL, o que ocorre ao executar INSERT INTO alunos ...?',
                     options: [
-                        'O MySQL recusa a operação com erro de comando negado (INSERT command denied / permission denied), pois ele recebeu SELECT apenas na view.',
                         'O registro é inserido normalmente, mas fica invisível para o usuário root.',
                         'A view vw_resumo_matriculas é automaticamente apagada por segurança.',
+                        'O MySQL recusa a operação com erro de comando negado (INSERT command denied / permission denied), pois ele recebeu SELECT apenas na view.',
                         'O MySQL converte o INSERT em um SELECT.'
-                    ],
-                    correctIndex: 0
+                    ]
                 },
                 validate: async () => {
                     if (!securityTestLog.viewedAsConsulta) return { ok: false, msg: 'Execute o SELECT na view como usuario_consulta.' };
@@ -888,6 +882,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
         let lastSelectResult = null;
         let teacherModeUnlocked = false;
         let teacherPasswordCache = '';
+        let serverSolutionsCache = null;
         let loadedSubmissions = [];
         let securityTestLog = { viewedAsConsulta: false, insertDeniedAsConsulta: false };
 
@@ -1206,7 +1201,7 @@ GRANT USAGE ON SCHEMA public TO ${user};
                 const isSelected = state.selectedOption === optIdx;
                 let wrapperClass = 'flex items-start gap-2.5 p-3 rounded-xl border text-xs transition cursor-pointer ';
                 if (state.mcqConfirmed && isSelected) {
-                    wrapperClass += optIdx === q.mcq.correctIndex ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200' : 'bg-rose-950/40 border-rose-500/50 text-rose-200';
+                    wrapperClass += state.mcqCorrect ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200' : 'bg-rose-950/40 border-rose-500/50 text-rose-200';
                 } else if (isSelected) wrapperClass += 'bg-amber-500/10 border-amber-500/40 text-white';
                 else wrapperClass += 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700';
 
@@ -1294,13 +1289,34 @@ GRANT USAGE ON SCHEMA public TO ${user};
             selectQuestion(currentQuestionIndex);
         });
 
-        document.getElementById('btn-confirm-mcq').addEventListener('click', () => {
+        document.getElementById('btn-confirm-mcq').addEventListener('click', async () => {
             const state = studentState[currentQuestionIndex];
+            const q = QUESTIONS[currentQuestionIndex];
             if (state.selectedOption === null) { showToast('Selecione uma alternativa antes de confirmar.'); return; }
-            state.mcqConfirmed = true;
-            state.mcqCorrect = state.selectedOption === QUESTIONS[currentQuestionIndex].mcq.correctIndex;
-            updateScoreUI();
-            selectQuestion(currentQuestionIndex);
+
+            const btnConfirm = document.getElementById('btn-confirm-mcq');
+            btnConfirm.disabled = true;
+            btnConfirm.textContent = 'Verificando...';
+
+            try {
+                const resp = await fetch('/api/corrigir-alternativa', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ questionId: q.id, selectedIndex: state.selectedOption })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) throw new Error(data.error || 'Erro ao verificar alternativa.');
+
+                state.mcqConfirmed = true;
+                state.mcqCorrect = Boolean(data.correct);
+                updateScoreUI();
+                selectQuestion(currentQuestionIndex);
+            } catch (err) {
+                showToast('Falha ao validar alternativa: ' + err.message);
+                selectQuestion(currentQuestionIndex);
+            } finally {
+                btnConfirm.disabled = false;
+            }
         });
 
         document.getElementById('btn-activate-hint').addEventListener('click', () => {
@@ -1348,15 +1364,20 @@ GRANT USAGE ON SCHEMA public TO ${user};
 
         document.getElementById('btn-confirm-teacher').addEventListener('click', async () => {
             const candidate = teacherPasswordInput.value;
-            let authorized = candidate === 'prof2026';
+            let authorized = false;
             try {
                 const resp = await fetch('/api/admin/login', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ password: candidate })
                 });
-                if (resp.ok) authorized = true;
-                else if (resp.status === 401) authorized = false;
-            } catch (_) {}
+                if (resp.ok) {
+                    const data = await resp.json();
+                    authorized = true;
+                    serverSolutionsCache = data.solutions || null;
+                }
+            } catch (_) {
+                authorized = false;
+            }
 
             if (authorized) {
                 teacherModeUnlocked = true;
@@ -1369,7 +1390,13 @@ GRANT USAGE ON SCHEMA public TO ${user};
             } else teacherModalError.classList.remove('hidden');
         });
 
-        btnFillAnswer.addEventListener('click', () => { sqlEditor.value = QUESTIONS[currentQuestionIndex].solutionCode; studentState[currentQuestionIndex].code = sqlEditor.value; updateLineNumbers(); });
+        btnFillAnswer.addEventListener('click', () => {
+            const qId = QUESTIONS[currentQuestionIndex].id;
+            const sol = (serverSolutionsCache && serverSolutionsCache[qId]) || QUESTIONS[currentQuestionIndex].solutionCode;
+            sqlEditor.value = sol;
+            studentState[currentQuestionIndex].code = sqlEditor.value;
+            updateLineNumbers();
+        });
 
         const submissionsModal = document.getElementById('submissions-modal');
 
